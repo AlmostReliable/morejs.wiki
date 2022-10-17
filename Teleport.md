@@ -4,7 +4,7 @@ This event is used to detect teleports through ender pearls or chorus fruits. <b
 The event can be cancelled to prevent the teleportation.
 
 ```js
-onEvent("morejs.player.start_trading", (event) => {
+onEvent("morejs.teleport", (event) => {
     /**
      * `event.entity`: Entity that is teleported
      * `event.type`: Type of the teleport. Either "ender_pearl" or "chorus_fruit"
