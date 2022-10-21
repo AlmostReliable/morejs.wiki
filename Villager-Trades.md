@@ -5,7 +5,8 @@
  * Disables the offers when the player starts trading.
  * In the example we will use a stage to disable the offers.
  */
-onEvent("morejs.player.start_trading", (event) => {
+// for 1.18 pls use: onEvent("morejs.player.start_trading")
+MoreJSEvents.playerStartTrading((event) => {
     // We don't have the stage, so no trades for us :(
     if (!event.player.stages.has("allow_trading")) {
         event.forEachOffers((o, i) => {
@@ -18,7 +19,8 @@ onEvent("morejs.player.start_trading", (event) => {
  * Another simple example to disable offers from the goblin trader mod.
  * `event.merchant` returns the trader entity.
  */
-onEvent("morejs.player.start_trading", (event) => {
+// for 1.18 pls use: onEvent("morejs.player.start_trading")
+MoreJSEvents.playerStartTrading((event) => {
     let hasStage = event.player.stages.has("allow_trading_with_goblin");
     let isGoblin = event.merchant.getClass().getName().includes("GoblinTraderEntity");
     if (isGoblin && !hasStage) {
@@ -35,7 +37,8 @@ onEvent("morejs.player.start_trading", (event) => {
 ## Clear existing trades:
 
 ```js
-onEvent("morejs.villager.trades", (event) => {
+// for 1.18 pls use: onEvent("morejs.villager.trades")
+MoreJSEvents.villagerTrades((event) => {
     /*
      * Will remove all vanilla trades. You can also just remove them for specific professions.
      */
@@ -53,7 +56,8 @@ onEvent("morejs.villager.trades", (event) => {
 ## Adding a simple trade:
 
 ```js
-onEvent("morejs.villager.trades", (event) => {
+// for 1.18 pls use: onEvent("morejs.villager.trades")
+MoreJSEvents.villagerTrades((event) => {
     /**
      * Adds a trade to the given profession.
      * - `profession`: The profession to add the trade to.
@@ -76,7 +80,8 @@ onEvent("morejs.villager.trades", (event) => {
 MoreJS provides you with additional functions to create complex trades. To create such a trade see [VillagerUtils](VillagerUtils.md)
 
 ```js
-onEvent("morejs.villager.trades", (event) => {
+// for 1.18 pls use: onEvent("morejs.villager.trades")
+MoreJSEvents.villagerTrades((event) => {
     /**
      * - `trade`: The trade to add. Read the wiki for more information.
      *
@@ -89,7 +94,8 @@ onEvent("morejs.villager.trades", (event) => {
 # Adding a custom trade with a callback
 
 ```js
-onEvent("morejs.villager.trades", (event) => {
+// for 1.18 pls use: onEvent("morejs.villager.trades")
+MoreJSEvents.villagerTrades((event) => {
     /**
      * - `offer`: The trade offer
      * - `entity`: The villager entity
@@ -108,4 +114,4 @@ onEvent("morejs.villager.trades", (event) => {
 
 # Wanderer Trades
 
-You can also modify wanderer trades. Just use `morejs.villager.trades` event instead. The difference is, that you don't use a profession. The wanderer also has 2 levels internally. The first level are for standard trades. The second level are for special trades. You can read more about it on https://minecraft.fandom.com/wiki/Trading#Wandering_trader
+You can also modify wanderer trades. Just use `morejs.wanderer.trades` (1.18) or `MoreJSEvents.wandererTrades` (1.19) event instead. The difference is, that you don't use a profession. The wanderer also has 2 levels internally. The first level are for standard trades. The second level are for special trades. You can read more about it on https://minecraft.fandom.com/wiki/Trading#Wandering_trader

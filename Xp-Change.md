@@ -3,7 +3,8 @@
 This event can be cancelled!
 
 ```js
-onEvent("morejs.player.xp_change", (event) => {
+// for 1.18 pls use: onEvent("morejs.player.xp_change")
+MoreJSEvents.playerXpChange((event) => {
     // `event.player`: Player that changed xp
     // `event.amount`: Amount of xp that changed
     // `event.experienceProgress`: Progress of the xp bar (0 <= progress < 1)

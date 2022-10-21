@@ -1,5 +1,6 @@
 ```js
-onEvent("morejs.structure.load", (event) => {
+// for 1.18 pls use: onEvent("morejs.structure.load")
+MoreJSEvents.structureLoad((event) => {
     /**
      * `event.id`: The id of the structure.
      * `event.structureSize`: The size of the structure.

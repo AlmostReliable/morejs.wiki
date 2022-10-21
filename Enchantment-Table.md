@@ -6,7 +6,8 @@
 /**
  * Gets called when a player enchant an item. This can be cancelled.
  */
-onEvent("morejs.enchantment_table.enchant", (event) => {
+// for 1.18 pls use: onEvent("morejs.enchantment_table.enchant")
+MoreJSEvents.enchantmentTableEnchant((event) => {
     /**
      * `event.position`: Position of the enchantment table
      * `event.player`: Player that enchant the item
@@ -32,7 +33,8 @@ onEvent("morejs.enchantment_table.enchant", (event) => {
 /**
  * Gets called when a player changed the item in the table.
  */
-onEvent("morejs.enchantment_table.changed", (event) => {
+// for 1.18 pls use: onEvent("morejs.enchantment_table.changed")
+MoreJSEvents.enchantmentTableChanged((event) => {
     /**
      * `event.position`: Position of the enchantment table
      * `event.player`: Player that enchant the item
@@ -70,7 +72,8 @@ onEvent("morejs.enchantment_table.changed", (event) => {
 This events triggers when the player hovers over an enchantment slot.
 
 ```js
-onEvent("morejs.enchantment_table.tooltip", (event) => {
+// for 1.18 pls use: onEvent("morejs.enchantment_table.tooltip")
+MoreJSEvents.enchantmentTableTooltip((event) => {
     /*
      * `event.item`: The item in the enchanting slot
      * `event.secondItem`: Mostly lapis lazuli

@@ -1,3 +1,19 @@
+# 1.19
+
+| Events                               | Client Script | Server Script |
+| ------------------------------------ | :-----------: | :-----------: |
+| MoreJSEvents.villagerTrades          |               |      ✔️       |
+| MoreJSEvents.wandererTrades          |               |      ✔️       |
+| MoreJSEvents.playerStartTrading      |               |      ✔️       |
+| MoreJSEvents.enchantmentTableChanged |               |      ✔️       |
+| MoreJSEvents.enchantmentTableEnchant |               |      ✔️       |
+| MoreJSEvents.enchantmentTableTooltip |      ✔️       |               |
+| MoreJSEvents.teleport                |               |      ✔️       |
+| MoreJSEvents.structureLoad           |               |      ✔️       |
+| MoreJSEvents.playerXpChange          |               |      ✔️       |
+
+# 1.18
+
 | Events                           | Client Script | Server Script |
 | -------------------------------- | :-----------: | :-----------: |
 | morejs.villager.trades           |               |      ✔️       |
