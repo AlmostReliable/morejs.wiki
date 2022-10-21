@@ -5,7 +5,7 @@
  * Disables the offers when the player starts trading.
  * In the example we will use a stage to disable the offers.
  */
-// for 1.18 pls use: onEvent("morejs.player.start_trading")
+// for 1.18 pls use: onEvent("morejs.player.start_trading", (event) => { ... })
 MoreJSEvents.playerStartTrading((event) => {
     // We don't have the stage, so no trades for us :(
     if (!event.player.stages.has("allow_trading")) {
@@ -19,7 +19,7 @@ MoreJSEvents.playerStartTrading((event) => {
  * Another simple example to disable offers from the goblin trader mod.
  * `event.merchant` returns the trader entity.
  */
-// for 1.18 pls use: onEvent("morejs.player.start_trading")
+// for 1.18 pls use: onEvent("morejs.player.start_trading", (event) => { ... })
 MoreJSEvents.playerStartTrading((event) => {
     let hasStage = event.player.stages.has("allow_trading_with_goblin");
     let isGoblin = event.merchant.getClass().getName().includes("GoblinTraderEntity");
@@ -37,7 +37,7 @@ MoreJSEvents.playerStartTrading((event) => {
 ## Clear existing trades:
 
 ```js
-// for 1.18 pls use: onEvent("morejs.villager.trades")
+// for 1.18 pls use: onEvent("morejs.villager.trades", (event) => { ... })
 MoreJSEvents.villagerTrades((event) => {
     /*
      * Will remove all vanilla trades. You can also just remove them for specific professions.
@@ -56,7 +56,7 @@ MoreJSEvents.villagerTrades((event) => {
 ## Adding a simple trade:
 
 ```js
-// for 1.18 pls use: onEvent("morejs.villager.trades")
+// for 1.18 pls use: onEvent("morejs.villager.trades", (event) => { ... })
 MoreJSEvents.villagerTrades((event) => {
     /**
      * Adds a trade to the given profession.
@@ -80,7 +80,7 @@ MoreJSEvents.villagerTrades((event) => {
 MoreJS provides you with additional functions to create complex trades. To create such a trade see [VillagerUtils](VillagerUtils.md)
 
 ```js
-// for 1.18 pls use: onEvent("morejs.villager.trades")
+// for 1.18 pls use: onEvent("morejs.villager.trades", (event) => { ... })
 MoreJSEvents.villagerTrades((event) => {
     /**
      * - `trade`: The trade to add. Read the wiki for more information.
@@ -94,7 +94,7 @@ MoreJSEvents.villagerTrades((event) => {
 # Adding a custom trade with a callback
 
 ```js
-// for 1.18 pls use: onEvent("morejs.villager.trades")
+// for 1.18 pls use: onEvent("morejs.villager.trades", (event) => { ... })
 MoreJSEvents.villagerTrades((event) => {
     /**
      * - `offer`: The trade offer

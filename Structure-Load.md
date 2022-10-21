@@ -1,5 +1,5 @@
 ```js
-// for 1.18 pls use: onEvent("morejs.structure.load")
+// for 1.18 pls use: onEvent("morejs.structure.load", (event) => { ... })
 MoreJSEvents.structureLoad((event) => {
     /**
      * `event.id`: The id of the structure.

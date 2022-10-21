@@ -3,7 +3,7 @@
 This event can be cancelled!
 
 ```js
-// for 1.18 pls use: onEvent("morejs.player.xp_change")
+// for 1.18 pls use: onEvent("morejs.player.xp_change", (event) => { ... })
 MoreJSEvents.playerXpChange((event) => {
     // `event.player`: Player that changed xp
     // `event.amount`: Amount of xp that changed
