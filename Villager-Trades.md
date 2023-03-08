@@ -77,7 +77,7 @@ MoreJSEvents.villagerTrades((event) => {
 
 # Adding a complex trade:
 
-MoreJS provides you with additional functions to create complex trades. To create such a trade see [VillagerUtils](VillagerUtils.md)
+MoreJS provides you with additional functions to create complex trades. To create such a trade see [VillagerUtils](VillagerUtils)
 
 ```js
 // for 1.18 pls use: onEvent("morejs.villager.trades", (event) => { ... })
