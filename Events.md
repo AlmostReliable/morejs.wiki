@@ -11,6 +11,7 @@
 | MoreJSEvents.teleport                |               |      ✔️       |                |
 | MoreJSEvents.structureLoad           |               |      ✔️       |                |
 | MoreJSEvents.playerXpChange          |               |      ✔️       |                |
+| MoreJSEvents.piglinPlayerBehavior    |               |      ✔️       |                |
 | MoreJSEvents.registerPotionBrewing   |               |               |       ✔️       |
 
 # 1.18
