@@ -33,9 +33,12 @@ MoreJSEvents.piglinPlayerBehavior(event => {
         event.setBehavior('attack');
         event.ignoreHoldingCheck();
         return;
-    } else {
-        // otherwise ignore the player
+    }
+
+    // ignore players in the overworld
+    if (event.player.level.dimension().location() == 'overworld') {
         event.setBehavior('ignore');
+        return;
     }
 
     // otherwise it will remain its old behavior, default value
