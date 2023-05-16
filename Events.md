@@ -1,18 +1,23 @@
 # 1.19
 
-| Events                               | Client Script | Server Script | Startup Script |
-| ------------------------------------ | :-----------: | :-----------: | :------------: |
-| MoreJSEvents.villagerTrades          |               |      ✔️       |                |
-| MoreJSEvents.wandererTrades          |               |      ✔️       |                |
-| MoreJSEvents.playerStartTrading      |               |      ✔️       |                |
-| MoreJSEvents.enchantmentTableChanged |               |      ✔️       |                |
-| MoreJSEvents.enchantmentTableEnchant |               |      ✔️       |                |
-| MoreJSEvents.enchantmentTableTooltip |      ✔️       |               |                |
-| MoreJSEvents.teleport                |               |      ✔️       |                |
-| MoreJSEvents.structureLoad           |               |      ✔️       |                |
-| MoreJSEvents.playerXpChange          |               |      ✔️       |                |
-| MoreJSEvents.piglinPlayerBehavior    |               |      ✔️       |                |
-| MoreJSEvents.registerPotionBrewing   |               |               |       ✔️       |
+| Events                                    | Client Script | Server Script | Startup Script |
+| ------------------------------------------| :-----------: | :-----------: | :------------: |
+| MoreJSEvents.villagerTrades               |               |      ✔️       |                |
+| MoreJSEvents.wandererTrades               |               |      ✔️       |                |
+| MoreJSEvents.updateAbstractVillagerOffers |               |      ✔️       |                |
+| MoreJSEvents.updateVillagerOffers         |               |      ✔️       |                |
+| MoreJSEvents.updateWandererOffers         |               |      ✔️       |                |
+| MoreJSEvents.playerStartTrading           |               |      ✔️       |                |
+| MoreJSEvents.enchantmentTableChanged      |               |      ✔️       |                |
+| MoreJSEvents.enchantmentTableEnchant      |               |      ✔️       |                |
+| MoreJSEvents.enchantmentTableTooltip      |      ✔️       |               |                |
+| MoreJSEvents.teleport                     |               |      ✔️       |                |
+| MoreJSEvents.structureLoad                |               |      ✔️       |                |
+| MoreJSEvents.playerXpChange               |               |      ✔️       |                |
+| MoreJSEvents.piglinPlayerBehavior         |               |      ✔️       |                |
+| MoreJSEvents.registerPotionBrewing        |               |               |       ✔️       |
+| MoreJSEvents.filterAvailableEnchantments  |               |      ✔️       |                |
+| MoreJSEvents.filterEnchantedBookTrade     |               |      ✔️       |                |
 
 # 1.18
 

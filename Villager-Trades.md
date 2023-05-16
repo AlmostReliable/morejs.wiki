@@ -30,6 +30,7 @@ MoreJSEvents.playerStartTrading((event) => {
     }
 });
 ```
+
 ![](trade_disabled.gif)
 
 # Villager Trade event
@@ -115,3 +116,44 @@ MoreJSEvents.villagerTrades((event) => {
 # Wanderer Trades
 
 You can also modify wanderer trades. Just use `morejs.wanderer.trades` (1.18) or `MoreJSEvents.wandererTrades` (1.19) event instead. The difference is, that you don't use a profession. The wanderer also has 2 levels internally. The first level are for standard trades. The second level are for special trades. You can read more about it on https://minecraft.fandom.com/wiki/Trading#Wandering_trader
+
+## Update villager offers
+
+This Event is for 1.19+ only!
+
+The event gets called when the villager offers are updated. This can happen when the villager levels up or updates the profession.
+
+```js
+MoreJSEvents.updateVillagerOffers((event) => {
+    /**
+     * event.getEntity() // Returns the villager entity.
+     * event.getVillagerData() // Returns the villager data.
+     * event.isProfession(profession) // Returns true if the villager has the given profession.
+     * event.getVillagerLevel() // Returns the villager level.
+     * event.getProfession() // Returns the villager profession.
+     * event.getOffers() // Returns the current offers the villager has.
+     * event.getAddedOffers() // Returns the offers that were added to the villager.
+     * event.getUsedTrades() // Returns the trades that were used to generate the new offers.
+     * event.deleteAddedOffers() // Deletes all added offers.
+     * event.addRandomOffer() // Adds a random offer to the villager. Can return null if no offer was added.
+     * event.addRandomOffer(trades) // Adds a random offer to the villager by given trades. Can return null if no offer was added.
+     * event.getVillagerTrades(profession) // Returns all trades for the given profession.
+     * event.getVillagerTrades(profession, level) // Returns all trades for the given profession and level.
+     * event.getWandererTrades() // Returns all trades for the wanderer.
+     * event.getWandererTrades(level) // Returns all trades for the wanderer and level (1 or 2).
+     */
+
+    // Example: Add a random trade to the villager from another profession.
+    if (event.isProfession("minecraft:farmer")) {
+        let trades = event.getVillagerTrades("minecraft:armorer");
+        event.addRandomOffer(trades);
+    }
+
+    // Example: Update added offers
+    event.getAddedOffers().forEach((offer) => {
+        offer.getFirstInput().setCount(1); // Set the first input to just 1.
+    });
+});
+```
+
+The update event also exists for the wanderer, just use `MoreJSEvents.updateWandererOffers` instead and for other abstract villagers from other mods use `MoreJSEvents.updateAbstractVillagerOffers`.
