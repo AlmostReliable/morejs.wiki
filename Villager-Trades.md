@@ -68,6 +68,11 @@ MoreJSEvents.villagerTrades((event) => {
      */
     const trade = event.addTrade(profession, level, [...input], output);
 
+    // For 1.19+ only:
+    // If you want to use random selected price ranges, you can use `TradeItem.of(item, min, max)` for input and outputs
+    // event.addTrade("farmer", 1, ["minecraft:diamond", TradeItem.of("minecraft:apple", 10, 19)], "minecraft:acacia_sapling");
+
+
     // `addTrade` return the trade to set optional data.
     // trade.maxUses(number); // Sets the maximum amount of uses for the trade.
     // trade.villagerExperience(number); // Sets the amount of villager experience the trade gives.
