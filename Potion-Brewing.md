@@ -18,7 +18,7 @@ MoreJSEvents.registerPotionBrewing((event) => {
     event.addCustomBrewing("minecraft:diamond", "minecraft:emerald", "minecraft:gold_ingot");
 
     /**
-     * 1. Argument: The bottom ingredient of the brewing stand
+     * 1. Argument: The ingredient of the brewing stand
      * 2. Argument: The input potion of the brewing stand
      * 3. Argument: The result potion of the brewing
      */
@@ -26,7 +26,7 @@ MoreJSEvents.registerPotionBrewing((event) => {
 
     /**
      * Simpler call which automatically use `potion:water` as the input potion.
-     * 1. Argument: The bottom ingredient of the brewing stand
+     * 1. Argument: The ingredient of the brewing stand
      * 3. Argument: The result potion of the brewing
      */
     event.addPotionBrewing("minecraft:nether_star", "minecraft:levitation");
