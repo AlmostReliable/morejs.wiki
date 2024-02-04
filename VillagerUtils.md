@@ -87,3 +87,60 @@ const potionTrade = VillagerUtils.createPotionTrade([...input]);
 //              .noBrewablePotion()     // No potions which can be brewed are allowed.
 //              .item(item)             // Sets the item for the trade. Default is potion.
 ```
+
+## Get a random trade (1.19+ Only)
+
+VillagerUtils provide you some useful functions to get a random trade.
+
+```js
+const trade = VillagerUtils.getRandomVillagerTrade(profession);
+```
+
+```js
+const trade = VillagerUtils.getRandomVillagerTrade(profession, level);
+```
+
+```js
+const trade = VillagerUtils.getRandomWandererTrade(level);
+```
+
+When you have the trade, you still have to create the offer from it, if you want to add it at runtime to a villager.
+
+```js
+const trade = VillagerUtils.getRandomVillagerTrade(profession);
+const offer = trade.createOffer(player, level.getRandom()); // The event where u use it should provide you the player and the level
+```
+
+## Get list of possible trades (1.19+ Only)
+
+```js
+const trades = VillagerUtils.getVillagerTrades(profession);
+```
+
+```js
+const trades = VillagerUtils.getVillagerTrades(profession, level);
+```
+
+```js
+const trades = VillagerUtils.getWandererTrades(level);
+```
+
+## Update abstract trades from other mods (1.19+ Only)
+
+Some mods don't use the vanilla trades and MoreJS can't load them to make them editable within the `MoreJSEvents.villagerTrades` event. For this MoreJS has a function to modify them. This still can't cover all possible ways modders do stuff, but it's a try.
+
+```js
+// In our example we will use the PlagueDoctorTrades.
+// Load the class with KubeJS
+const PlagueDoctorTrades = Java.loadClass("com.github.alexthe666.rats.server.misc.PlagueDoctorTrades");
+const TRADES = PlagueDoctorTrades.PLAGUE_DOCTOR_TRADES; // for other mods you have to read their source code to find the trades.
+
+// Now we can just set them
+VillagerUtils.setAbstractTrades(TRADES, 1, [
+    VillagerUtils.createSimpleTrade("minecraft:diamond", "minecraft:diamond_sword"),
+]);
+
+// You can also get a list of trades
+// This creates a copied list. If you alter the list, you have to set it again.
+const pdt_trades = VillagerUtils.getAbstractTrades(TRADES, 1);
+```
