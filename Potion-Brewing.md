@@ -39,5 +39,27 @@ MoreJSEvents.registerPotionBrewing((event) => {
      * Passing `null` counts as a wildcard.
      */
     event.removeByPotion("minecraft:awkward", null, null);
+
+    /**
+     * Removes all custom brewing recipes.
+     * 1. Argument: The top input ingredient.
+     * 2. Argument: The input bottom ingredient.
+     * 3. Argument: The output ingredient.
+     * Passing `null` counts as a wildcard.
+     *
+     * Note: Replace the arguments with your filters.
+     *
+     * ONLY WORKS ON FORGE!
+     */
+    event.removeByCustom(topInput, bottomInput, output);
+
+    /**
+     * Its also possible to use a callback to filter. Returning true will remove the brewing.
+     *
+     * ONLY WORKS ON FORGE!
+     */
+    event.removeByCustom((brewing) => {
+        // return true or false
+    });
 });
 ```
