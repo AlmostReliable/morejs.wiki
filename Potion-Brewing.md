@@ -32,6 +32,11 @@ MoreJSEvents.registerPotionBrewing((event) => {
     event.addPotionBrewing("minecraft:nether_star", "minecraft:levitation");
 
     /**
+     * Remove a potion container, like "lingering"
+     */
+    event.removeContainer("minecraft:lingering_potion");
+    
+    /**
      * Removes all potions where an awkward potion is used as theb base potion ingredient.
      * 1. Argument: The input potion id to filter.
      * 2. Argument: The ingredient to filter.
